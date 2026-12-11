@@ -16,6 +16,15 @@
     m.classList.add('is-running');
   });
 
+  // Mobile sticky CTA bar: only appears once the hero buttons have scrolled out of view
+  const mbar = document.querySelector('.mbar');
+  const heroCtas = document.querySelector('.hero__ctas');
+  if (mbar && heroCtas && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      mbar.classList.toggle('is-visible', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(heroCtas);
+  } else if (mbar) { mbar.classList.add('is-visible'); }
+
   // Service card → preselect job type in the form
   const job = document.getElementById('f-job');
   document.querySelectorAll('[data-job]').forEach(a => {
